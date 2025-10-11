@@ -1,0 +1,17 @@
+[Unit]
+Description=Node.js Hello World Application
+After=network.target
+
+[Service]
+Type=simple
+User=bayron
+WorkingDirectory=/home/bayron/hello-node
+ExecStart=/usr/bin/node /home/bayron/hello-node/app.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=hello-node
+
+[Install]
+WantedBy=multi-user.target
